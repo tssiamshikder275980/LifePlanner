@@ -1,0 +1,22 @@
+{
+  "name": "জীবন প্ল্যানার",
+  "short_name": "Life Planner",
+  "description": "নামাজ, পড়াশোনা, ব্যায়াম ও স্কিল — জীবন গুছিয়ে নেওয়ার অ্যাপ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>জীবন প্ল্যানার</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" data-accent="blue">
+
+  <!-- SPLASH -->
+  <div class="splash" id="splash">
+    <div class="splash-logo">LP</div>
+    <h1>জীবন প্ল্যানার</h1>
+    <p>Ultimate Edition</p>
+    <div class="splash-loader"></div>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-content">
+      <div class="lock-icon">🔐</div>
+      <h2>অ্যাপ লক</h2>
+      <p class="subtext">আনলক করতে পাসওয়ার্ড দাও</p>
+      <input type="password" id="lockInput" placeholder="পাসওয়ার্ড" maxlength="20" />
+      <button id="unlockBtn" class="primary-btn">আনলক</button>
+      <p id="lockError" class="lock-error"></p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+
+    <!-- PAGE: HOME -->
+    <div class="page active" id="page-home">
+      <header class="topbar">
+        <div>
+          <span class="badge">👑 Ultimate</span>
+          <h1 id="greetingText">শুভ সকাল</h1>
+          <p id="todayDate" class="subtext"></p>
+          <p id="hijriToday" class="subtext"></p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="shareAppBtn" title="শেয়ার">📤</button>
+          <button class="icon-btn" data-nav="settings" title="সেটিংস">⚙️</button>
+        </div>
+      </header>
+
+      <section class="verse-card card">
+        <div class="verse-header">
+          <span>📖 <span data-i18n="today_verse">আজকের আয়াত</span></span>
+          <button id="newVerseBtn" class="mini-btn">🔄</button>
+        </div>
+        <p class="verse-arabic" id="verseArabic"></p>
+        <p class="verse-bangla" id="verseBangla"></p>
+        <p class="verse-ref" id="verseRef"></p>
+      </section>
+
+      <section class="hero-card card">
+        <div class="hero-top">
+          <h2 id="heroTitle" data-i18n="today_progress">আজকের অগ্রগতি</h2>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div id="mainProgress" class="progress-fill"></div>
+            </div>
+            <span id="progressText">0%</span>
+          </div>
+          <p id="dailyQuote" class="quote"></p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box green-glow">
+            <span data-i18n="done">সম্পন্ন</span>
+            <strong id="doneCount">0</strong>
+          </div>
+          <div class="stat-box red-glow">
+            <span data-i18n="left">বাকি</span>
+            <strong id="leftCount">0</strong>
+          </div>
+          <div class="stat-box blue-glow">
+            <span data-i18n="total">মোট</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="stat-box fire-glow">
+            <span>🔥 <span data-i18n="streak">স্ট্রিক</span></span>
+            <strong id="streakCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card category-card">
+        <h3>📊 ক্যাটাগরি অনুযায়ী</h3>
+        <div class="cat-progress-list" id="catProgressList"></div>
+      </section>
+
+      <section class="goal-card card">
+        <div class="goal-head">
+          <h3>🎯 আজকের লক্ষ্য</h3>
+          <button id="editGoalBtn" class="mini-btn">এডিট</button>
+        </div>
+        <p id="goalDisplay" class="goal-text">আজকের কোনো বিশেষ লক্ষ্য সেট করা নেই।</p>
+      </section>
+
+      <section class="weekly-card card">
+        <h3>📊 সাপ্তাহিক অগ্রগতি</h3>
+        <div class="week-bar-wrap" id="weekBars"></div>
+        <div class="weekly-summary">
+          <div>
+            <span>সাপ্তাহিক গড়</span>
+            <strong id="weeklyAvg">0%</strong>
+          </div>
+          <div>
+            <span>সেরা দিন</span>
+            <strong id="bestDay">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-actions card">
+        <h3>দ্রুত অ্যাকশন</h3>
+        <div class="quick-grid">
+          <button class="quick-btn" data-nav="prayer"><span>🕌</span>নামাজ</button>
+          <button class="quick-btn" data-nav="study"><span>📚</span>পড়া</button>
+          <button class="quick-btn" data-nav="workout"><span>💪</span>ব্যায়াম</button>
+          <button class="quick-btn" data-nav="skill"><span>🧠</span>স্কিল</button>
+          <button class="quick-btn" data-nav="todo"><span>📝</span>টু-ডু</button>
+          <button class="quick-btn" data-nav="events"><span>🎂</span>ইভেন্ট</button>
+          <button class="quick-btn" data-nav="meals"><span>🍎</span>খাবার</button>
+          <button class="quick-btn" data-nav="budget"><span>💰</span>বাজেট</button>
+          <button class="quick-btn" data-nav="quran"><span>📖</span>কুরআন</button>
+          <button class="quick-btn" data-nav="dua"><span>🤲</span>দোয়া</button>
+          <button class="quick-btn" data-nav="calendar"><span>📅</span>ক্যালেন্ডার</button>
+          <button class="quick-btn" data-nav="report"><span>📈</span>রিপোর্ট</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: PRAYER -->
+    <div class="page" id="page-prayer">
+      <header class="page-header">
+        <h2>🕌 নামাজ</h2>
+        <p class="subtext">নামাজের সময় ও ট্র্যাকার</p>
+      </header>
+
+      <section class="card prayer-time-card">
+        <div class="location-row">
+          <input id="cityInput" type="text" placeholder="শহর: Dhaka" />
+          <input id="countryInput" type="text" placeholder="দেশ: Bangladesh" />
+          <button id="loadPrayerBtn" class="primary-btn">দেখাও</button>
+        </div>
+        <div class="prayer-times">
+          <div class="time-box"><span>ফজর</span><strong id="timeFajr">--:--</strong></div>
+          <div class="time-box"><span>যোহর</span><strong id="timeDhuhr">--:--</strong></div>
+          <div class="time-box"><span>আসর</span><strong id="timeAsr">--:--</strong></div>
+          <div class="time-box"><span>মাগরিব</span><strong id="timeMaghrib">--:--</strong></div>
+          <div class="time-box"><span>এশা</span><strong id="timeIsha">--:--</strong></div>
+        </div>
+        <div class="prayer-meta">
+          <p id="hijriDate" class="subtext"></p>
+          <p id="prayerStatus" class="status-text"></p>
+        </div>
+        <div class="next-prayer">
+          <p class="subtext">পরবর্তী নামাজ</p>
+          <h3 id="nextPrayerName">--</h3>
+          <p id="nextPrayerCountdown" class="countdown">--:--:--</p>
+          <button id="testAzanBtn" class="ghost-btn">🎵 আজান শুনো</button>
+        </div>
+      </section>
+
+      <section class="card routine-card">
+        <h3>নামাজ ট্র্যাকার</h3>
+        <div id="prayerList" class="list"></div>
+        <div class="add-row">
+          <input id="prayerInput" type="text" placeholder="নতুন দ্বীনি কাজ" />
+          <button class="add-btn primary-btn" data-group="prayer">যোগ</button>
+        </div>
+      </section>
+
+      <section class="card tasbih-card">
+        <h3>📿 তাসবিহ কাউন্টার</h3>
+        <div class="tasbih-wrap">
+          <div class="tasbih-display" id="tasbihCount">0</div>
+          <div class="tasbih-buttons">
+            <button id="tasbihBtn" class="tasbih-main-btn">তাসবিহ</button>
+            <button id="tasbihResetBtn" class="ghost-btn">রিসেট</button>
+          </div>
+          <p class="subtext" id="tasbihTarget">লক্ষ্য: ৩৩</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: STUDY -->
+    <div class="page" id="page-study">
+      <header class="page-header">
+        <h2>📚 পড়াশোনা</h2>
+        <p class="subtext">আজকের পড়ার রুটিন</p>
+      </header>
+
+      <section class="card timer-card">
+        <h3>⏱️ স্টাডি টাইমার</h3>
+        <div class="timer-wrap">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-buttons">
+            <button id="timerStartBtn" class="primary-btn">শুরু</button>
+            <button id="timerPauseBtn" class="ghost-btn">পজ</button>
+            <button id="timerResetBtn" class="ghost-btn">রিসেট</button>
+          </div>
+          <div class="timer-presets">
+            <button class="preset-btn" data-minutes="25">২৫ মি.</button>
+            <button class="preset-btn" data-minutes="45">৪৫ মি.</button>
+            <button class="preset-btn" data-minutes="60">৬০ মি.</button>
+          </div>
+          <p class="subtext" id="timerSessions">আজ সেশন সম্পন্ন: 0</p>
+        </div>
+      </section>
+
+      <section class="card routine-card">
+        <h3>পড়াশোনার টাস্ক</h3>
+        <div id="studyList" class="list"></div>
+        <div class="add-row">
+          <input id="studyInput" type="text" placeholder="নতুন পড়ার কাজ" />
+          <button class="add-btn primary-btn" data-group="study">যোগ</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: WORKOUT -->
+    <div class="page" id="page-workout">
+      <header class="page-header">
+        <h2>💪 ব্যায়াম ও স্বাস্থ্য</h2>
+        <p class="subtext">আজকের ব্যায়ামের রুটিন</p>
+      </header>
+
+      <section class="card water-card">
+        <h3>💧 পানি ট্র্যাকার</h3>
+        <div class="water-wrap">
+          <div class="water-glasses" id="waterGlasses"></div>
+          <p class="subtext" id="waterStatus">0 / 8 গ্লাস</p>
+        </div>
+      </section>
+
+      <section class="card routine-card">
+        <h3>ব্যায়ামের টাস্ক</h3>
+        <div id="workoutList" class="list"></div>
+        <div class="add-row">
+          <input id="workoutInput" type="text" placeholder="নতুন ব্যায়াম" />
+          <button class="add-btn primary-btn" data-group="workout">যোগ</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: SKILL -->
+    <div class="page" id="page-skill">
+      <header class="page-header">
+        <h2>🧠 স্কিল ডেভেলপমেন্ট</h2>
+        <p class="subtext">আজকের স্কিল শেখার রুটিন</p>
+      </header>
+
+      <section class="card routine-card">
+        <h3>স্কিল টাস্ক</h3>
+        <div id="skillList" class="list"></div>
+        <div class="add-row">
+          <input id="skillInput" type="text" placeholder="নতুন স্কিল টাস্ক" />
+          <button class="add-btn primary-btn" data-group="skill">যোগ</button>
+        </div>
+      </section>
+
+      <section class="card note-card">
+        <h3>📝 দৈনিক নোট</h3>
+        <textarea id="dailyNote" placeholder="আজকের পরিকল্পনা লিখো..."></textarea>
+        <div class="note-actions">
+          <button id="saveNoteBtn" class="primary-btn">সেভ</button>
+          <p id="saveMsg"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE: TODO -->
+    <div class="page" id="page-todo">
+      <header class="page-header">
+        <h2>📝 টু-ডু লিস্ট</h2>
+        <p class="subtext">অগ্রাধিকার সহ কাজের তালিকা</p>
+      </header>
+
+      <section class="card">
+        <div class="todo-add">
+          <input type="text" id="todoInput" placeholder="নতুন কাজ যোগ করো" />
+          <select id="todoPriority">
+            <option value="high">🔴 উচ্চ</option>
+            <option value="medium" selected>🟡 মাঝারি</option>
+            <option value="low">🟢 কম</option>
+          </select>
+          <button id="addTodoBtn" class="primary-btn">যোগ</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="todo-filters">
+          <button class="filter-btn active" data-filter="all">সব</button>
+          <button class="filter-btn" data-filter="pending">বাকি</button>
+          <button class="filter-btn" data-filter="done">সম্পন্ন</button>
+          <button class="filter-btn" data-filter="high">🔴 উচ্চ</button>
+        </div>
+        <div id="todoList" class="todo-list"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: EVENTS -->
+    <div class="page" id="page-events">
+      <header class="page-header">
+        <h2>🎂 ইভেন্ট ও রিমাইন্ডার</h2>
+        <p class="subtext">গুরুত্বপূর্ণ দিন মনে রাখো</p>
+      </header>
+
+      <section class="card">
+        <div class="event-add">
+          <input type="text" id="eventName" placeholder="ইভেন্টের নাম" />
+          <input type="date" id="eventDate" />
+          <select id="eventType">
+            <option value="birthday">🎂 জন্মদিন</option>
+            <option value="meeting">📅 মিটিং</option>
+            <option value="exam">📝 পরীক্ষা</option>
+            <option value="anniversary">💐 বার্ষিকী</option>
+            <option value="other">📌 অন্যান্য</option>
+          </select>
+          <button id="addEventBtn" class="primary-btn">যোগ</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🔜 আসন্ন ইভেন্ট</h3>
+        <div id="upcomingEvents" class="events-list"></div>
+      </section>
+
+      <section class="card">
+        <h3>📅 সব ইভেন্ট</h3>
+        <div id="allEvents" class="events-list"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: MEALS -->
+    <div class="page" id="page-meals">
+      <header class="page-header">
+        <h2>🍎 মিল প্ল্যানার</h2>
+        <p class="subtext">আজকের খাবারের পরিকল্পনা</p>
+      </header>
+
+      <section class="card">
+        <h3>🌅 সকালের নাস্তা</h3>
+        <textarea id="mealBreakfast" placeholder="সকালের নাস্তা কী?"></textarea>
+      </section>
+
+      <section class="card">
+        <h3>🌞 দুপুরের খাবার</h3>
+        <textarea id="mealLunch" placeholder="দুপুরে কী খাবে?"></textarea>
+      </section>
+
+      <section class="card">
+        <h3>🌆 বিকেলের নাস্তা</h3>
+        <textarea id="mealSnacks" placeholder="বিকেলের নাস্তা?"></textarea>
+      </section>
+
+      <section class="card">
+        <h3>🌙 রাতের খাবার</h3>
+        <textarea id="mealDinner" placeholder="রাতে কী খাবে?"></textarea>
+      </section>
+
+      <section class="card">
+        <button id="saveMealsBtn" class="primary-btn" style="width:100%">সেভ করো</button>
+      </section>
+
+      <section class="card health-tips">
+        <h3>💡 স্বাস্থ্য টিপস</h3>
+        <div id="healthTip"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: BUDGET -->
+    <div class="page" id="page-budget">
+      <header class="page-header">
+        <h2>💰 বাজেট ট্র্যাকার</h2>
+        <p class="subtext">আয়-ব্যয়ের হিসাব</p>
+      </header>
+
+      <section class="card budget-summary">
+        <div class="budget-stat income">
+          <span>💚 মোট আয়</span>
+          <strong id="totalIncome">৳0</strong>
+        </div>
+        <div class="budget-stat expense">
+          <span>❤️ মোট ব্যয়</span>
+          <strong id="totalExpense">৳0</strong>
+        </div>
+        <div class="budget-stat balance">
+          <span>💰 ব্যালেন্স</span>
+          <strong id="balance">৳0</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="budget-add">
+          <div class="budget-type">
+            <button class="type-btn active" data-type="expense">💸 ব্যয়</button>
+            <button class="type-btn" data-type="income">💰 আয়</button>
+          </div>
+          <input type="text" id="budgetDesc" placeholder="বিবরণ" />
+          <input type="number" id="budgetAmount" placeholder="টাকা (৳)" />
+          <select id="budgetCategory">
+            <option value="food">🍔 খাবার</option>
+            <option value="transport">🚗 যাতায়াত</option>
+            <option value="study">📚 পড়াশোনা</option>
+            <option value="shopping">🛍️ কেনাকাটা</option>
+            <option value="bills">📄 বিল</option>
+            <option value="health">💊 স্বাস্থ্য</option>
+            <option value="salary">💼 বেতন</option>
+            <option value="other">📌 অন্যান্য</option>
+          </select>
+          <button id="addBudgetBtn" class="primary-btn">যোগ করো</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📋 লেনদেনের তালিকা</h3>
+        <div id="budgetList" class="budget-list"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: QURAN -->
+    <div class="page" id="page-quran">
+      <header class="page-header">
+        <h2>📖 কুরআন ট্র্যাকার</h2>
+        <p class="subtext">প্রতিদিন কতটুকু পড়েছ</p>
+      </header>
+
+      <section class="card quran-summary">
+        <div class="quran-stat">
+          <span>📄 আজকের পৃষ্ঠা</span>
+          <strong id="todayPages">0</strong>
+        </div>
+        <div class="quran-stat">
+          <span>📚 মোট পড়া</span>
+          <strong id="totalPages">0</strong>
+        </div>
+        <div class="quran-stat">
+          <span>🎯 লক্ষ্য</span>
+          <strong id="quranGoal">5</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📝 আজকের পড়া লগ</h3>
+        <div class="quran-log">
+          <input type="number" id="pagesInput" placeholder="কত পৃষ্ঠা পড়েছ?" min="0" />
+          <input type="text" id="surahInput" placeholder="সূরার নাম (optional)" />
+          <button id="logQuranBtn" class="primary-btn">লগ করো</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📊 সাপ্তাহিক অগ্রগতি</h3>
+        <div class="quran-week" id="quranWeek"></div>
+      </section>
+
+      <section class="card">
+        <h3>📜 রিডিং হিস্ট্রি</h3>
+        <div id="quranHistory" class="quran-history"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: CALENDAR -->
+    <div class="page" id="page-calendar">
+      <header class="page-header">
+        <h2>📅 ক্যালেন্ডার</h2>
+        <p class="subtext">তোমার মাসিক অগ্রগতি</p>
+      </header>
+
+      <section class="card calendar-card">
+        <div class="cal-header">
+          <button id="prevMonth" class="icon-btn">‹</button>
+          <h3 id="calMonth">মাস ২০২৪</h3>
+          <button id="nextMonth" class="icon-btn">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>রবি</span><span>সোম</span><span>মঙ্গল</span>
+          <span>বুধ</span><span>বৃহ</span><span>শুক্র</span><span>শনি</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i class="legend-dot excellent"></i> ৮০%+</span>
+          <span><i class="legend-dot good"></i> ৫০%+</span>
+          <span><i class="legend-dot low"></i> ৫০%-</span>
+          <span><i class="legend-dot none"></i> নেই</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 id="selectedDateTitle">আজকের বিস্তারিত</h3>
+        <div id="dayDetails"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: DUA -->
+    <div class="page" id="page-dua">
+      <header class="page-header">
+        <h2>🤲 দোয়া সংগ্রহ</h2>
+        <p class="subtext">দৈনন্দিন প্রয়োজনীয় দোয়া</p>
+      </header>
+
+      <div class="dua-search">
+        <input type="text" id="duaSearch" placeholder="🔍 দোয়া খুঁজো..." />
+      </div>
+
+      <div id="duaList" class="dua-list"></div>
+    </div>
+
+    <!-- PAGE: REPORT -->
+    <div class="page" id="page-report">
+      <header class="page-header">
+        <h2>📈 মাসিক রিপোর্ট</h2>
+        <p class="subtext">তোমার সম্পূর্ণ অগ্রগতি</p>
+      </header>
+
+      <section class="card">
+        <h3>এই মাসের সারসংক্ষেপ</h3>
+        <div class="report-stats">
+          <div class="report-stat"><span>মোট দিন</span><strong id="totalDays">0</strong></div>
+          <div class="report-stat"><span>সক্রিয় দিন</span><strong id="activeDays">0</strong></div>
+          <div class="report-stat"><span>গড় অগ্রগতি</span><strong id="avgProgress">0%</strong></div>
+          <div class="report-stat"><span>১০০% দিন</span><strong id="perfectDays">0</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📊 ৩০ দিনের চার্ট</h3>
+        <div class="monthly-chart" id="monthlyChart"></div>
+      </section>
+
+      <section class="card">
+        <h3>🎯 লক্ষ্য পূরণের হার</h3>
+        <div class="achievement-bar">
+          <div id="achieveBar" class="achievement-fill"></div>
+          <span id="achieveText">0%</span>
+        </div>
+        <p class="subtext" id="achieveMsg">আরও এগিয়ে যাও!</p>
+      </section>
+
+      <section class="card">
+        <h3>💡 সাজেশন</h3>
+        <div id="suggestions" class="suggestions-list"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: ACHIEVEMENTS -->
+    <div class="page" id="page-achievements">
+      <header class="page-header">
+        <h2>🏆 অ্যাচিভমেন্ট</h2>
+        <p class="subtext">তোমার অর্জন সমূহ</p>
+      </header>
+
+      <section class="card">
+        <div class="achieve-summary">
+          <div>
+            <span>মোট অর্জন</span>
+            <strong id="totalAchieve">0 / 0</strong>
+          </div>
+          <div class="achieve-progress-wrap">
+            <div class="achievement-bar">
+              <div id="achieveMainBar" class="achievement-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="achievementsList" class="achievements-grid"></div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div class="page" id="page-settings">
+      <header class="page-header">
+        <h2>⚙️ সেটিংস</h2>
+        <p class="subtext">অ্যাপ কাস্টমাইজ করো</p>
+      </header>
+
+      <section class="card">
+        <h3>👤 প্রোফাইল</h3>
+        <div class="setting-row">
+          <label>তোমার নাম</label>
+          <input type="text" id="userNameInput" placeholder="তোমার নাম" />
+        </div>
+        <button id="saveNameBtn" class="primary-btn">সেভ</button>
+      </section>
+
+      <section class="card">
+        <h3>🌐 ভাষা</h3>
+        <div class="theme-mode-row">
+          <button class="lang-btn active" data-lang="bn">🇧🇩 বাংলা</button>
+          <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🌓 থিম মোড</h3>
+        <div class="theme-mode-row">
+          <button class="mode-btn" data-mode="dark">🌙 ডার্ক</button>
+          <button class="mode-btn" data-mode="light">☀️ লাইট</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🎨 থিম কালার</h3>
+        <div class="color-row">
+          <button class="color-btn" data-color="blue" style="background:#3b82f6"></button>
+          <button class="color-btn" data-color="green" style="background:#22c55e"></button>
+          <button class="color-btn" data-color="purple" style="background:#a855f7"></button>
+          <button class="color-btn" data-color="orange" style="background:#f97316"></button>
+          <button class="color-btn" data-color="pink" style="background:#ec4899"></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🔐 প্রাইভেসি লক</h3>
+        <div class="setting-row">
+          <label>অ্যাপ লক চালু</label>
+          <label class="switch">
+            <input type="checkbox" id="lockToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="passwordSection" style="display:none">
+          <input type="password" id="newPassword" placeholder="নতুন পাসওয়ার্ড" maxlength="20" />
+          <button id="setPasswordBtn" class="primary-btn" style="margin-top:10px">পাসওয়ার্ড সেট করো</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🔔 রিমাইন্ডার</h3>
+        <div class="setting-row">
+          <label>নোটিফিকেশন চালু</label>
+          <label class="switch">
+            <input type="checkbox" id="notifToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <button id="testNotifBtn" class="ghost-btn">টেস্ট নোটিফিকেশন</button>
+      </section>
+
+      <section class="card">
+        <h3>🎵 আজানের সেটিং</h3>
+        <div class="setting-row">
+          <label>নামাজের সময় আজান</label>
+          <label class="switch">
+            <input type="checkbox" id="azanToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📤 ডাটা ম্যানেজমেন্ট</h3>
+        <div class="data-btns">
+          <button id="exportBtn" class="primary-btn">📥 এক্সপোর্ট</button>
+          <button id="importBtn" class="ghost-btn">📤 ইমপোর্ট</button>
+          <input type="file" id="importFile" accept=".json" hidden>
+        </div>
+        <p class="subtext">তোমার সব ডাটা backup ও restore করো</p>
+      </section>
+
+      <section class="card danger-card">
+        <h3>⚠️ বিপজ্জনক জোন</h3>
+        <button id="clearAllBtn" class="danger-btn">সব ডাটা মুছে ফেলো</button>
+        <p class="subtext">এটা সব ডাটা মুছে ফেলবে</p>
+      </section>
+
+      <section class="card about-card">
+        <h3>ℹ️ অ্যাপ সম্পর্কে</h3>
+        <p><strong>জীবন প্ল্যানার</strong></p>
+        <p class="subtext">Version 6.0 - Ultimate Edition</p>
+        <p class="subtext">সম্পূর্ণ জীবন ব্যবস্থাপনার সমাধান</p>
+      </section>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal" id="goalModal">
+      <div class="modal-content">
+        <h3>🎯 আজকের লক্ষ্য</h3>
+        <textarea id="goalInput" placeholder="আজকে কী অর্জন করতে চাও?"></textarea>
+        <div class="modal-actions">
+          <button id="saveGoalBtn" class="primary-btn">সেভ</button>
+          <button id="closeGoalBtn" class="ghost-btn">বন্ধ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="achieveModal">
+      <div class="modal-content achieve-modal">
+        <div class="achieve-icon" id="achieveIcon">🏆</div>
+        <h3 id="achieveModalTitle">নতুন অর্জন!</h3>
+        <p id="achieveModalDesc"></p>
+        <button id="closeAchieveBtn" class="primary-btn">দারুণ!</button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">হোম</span>
+      </button>
+      <button class="nav-btn" data-page="todo">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">টু-ডু</span>
+      </button>
+      <button class="nav-btn" data-page="budget">
+        <span class="nav-icon">💰</span>
+        <span class="nav-label">বাজেট</span>
+      </button>
+      <button class="nav-btn" data-page="calendar">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">ক্যালেন্ডার</span>
+      </button>
+      <button class="nav-btn" data-page="report">
+        <span class="nav-icon">📈</span>
+        <span class="nav-label">রিপোর্ট</span>
+      </button>
+      <button class="nav-btn" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">সেটিংস</span>
+      </button>
+    </nav>
+
+    <!-- INSTALL BANNER -->
+    <div class="install-banner" id="installBanner">
+      <p>📲 হোম স্ক্রিনে ইনস্টল করো!</p>
+      <button id="installBtn" class="primary-btn">ইনস্টল</button>
+      <button id="dismissInstall" class="ghost-btn">পরে</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
